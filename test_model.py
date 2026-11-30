@@ -27,11 +27,11 @@ def test_model_loads(model):
   def test_prediction_shape(model,sample_data):
     predictons = model.predict(sample_data)
     assert predictions is not None
-    # TESt 3: Check prediction dimensions
-dfe test_predicton_shape(model,sample_data)
+    # TEST 3: Check prediction dimensions
+def test_predicton_shape(model,sample_data)
 predictions = model.predict(sample_data)
 assert len(predictions) == len(sample_data)
-# TEst 4: Check valid prediction labels
+# TEST 4: Check valid prediction labels
 def test_prediction_values?(model,sample_data):
   predictions = model.predict(sample_data)
   assert set(predictions).issubset({0,1})
@@ -43,7 +43,7 @@ def test_prediction_values?(model,sample_data):
     assert np.all(probilities <=1)
     assert np.allclose(probabilities.sum(axis=1),1)
     # TEST 6: Check pipeline structure
-defb test_model_pipeline(model):
+def test_model_pipeline(model):
 assert hasattr(model,"named_steps")
 assert "scaler" in model.named_steps
 assert "model" in model.named_steps
