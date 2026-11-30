@@ -58,5 +58,5 @@ def test_make_prediction(model,sample_data):
     probabilities = output["probabilities"]
   assert "malingtant" in probabilities
   assert "benign" in probabilities
-  assert 0 <= probabilities["malignant"] <= 1+
+  assert 0 <= probabilities["malignant"] <= 1
   assert 0 <= probabilities["benign"] <= 1
