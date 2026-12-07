@@ -4,35 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 from sklearn.datasets import load_breast_cancer
+from predict import make_prediction
 
 MODEL_PATH = "best_model.joblib"
-
-# Inline implementation of make_prediction to avoid ModuleNotFoundError
-def make_prediction(model, sample_data):
-    """
-    Generates predictions and probabilities using the provided model.
-    Returns a dictionary with 'prediction' labels and 'probabilities'.
-    """
-    # Generate raw predictions (0 or 1)
-    raw_predictions = model.predict(sample_data)
-
-    # Generate probability estimates
-    raw_probabilities = model.predict_proba(sample_data)
-
-    # Map 0 -> Benign, 1 -> Malignant
-    label_map = {0: "Benign", 1: "Malignant"}
-    final_prediction = label_map[raw_predictions[0]]
-
-    # Aggregate average probabilities for the sample batch
-    avg_probs = raw_probabilities.mean(axis=0)
-
-    return {
-        "prediction": final_prediction,
-        "probabilities": {
-            "benign": float(avg_probs[0]),
-            "malignant": float(avg_probs[1])
-        }
-    }
 
 # FIXTURE 1: Load the trained model
 @pytest.fixture
