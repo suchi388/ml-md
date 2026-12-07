@@ -1,4 +1,4 @@
-import os
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -22,9 +22,7 @@ def sample_data():
        data.data,
        columns=data.feature_names
     )
-    return X.iloc[:5]
-
-# TEST 1: Check whether model loads successfully
+    return X.iloc[:5] 1: Check whether model loads successfully
 def test_model_loads(model):
     assert model is not None
 
