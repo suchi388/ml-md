@@ -16,21 +16,21 @@ def model():
   def sample_data():
     data = load_breast_cancer()
     X = pd.DataFrame(
-    data.data,
-    columns=data.feature_names
+       data.data,
+       columns=data.feature_names
     )
     return X.iloc[:5]
     # TEST 1: Check whether model loads successfully
-def test_model_loads(model):
-  assert model is not None
+    def test_model_loads(model):
+      assert model is not None
   # TEST 2: Check whether model generates predictions
   def test_prediction_shape(model,sample_data):
     predictons = model.predict(sample_data)
     assert predictions is not None
     # TEST 3: Check prediction dimensions
 def test_predicton_shape(model,sample_data)
-predictions = model.predict(sample_data)
-assert len(predictions) == len(sample_data)
+  predictions = model.predict(sample_data)
+  assert len(predictions) == len(sample_data)
 # TEST 4: Check valid prediction labels
 def test_prediction_values?(model,sample_data):
   predictions = model.predict(sample_data)
@@ -44,9 +44,9 @@ def test_prediction_values?(model,sample_data):
     assert np.allclose(probabilities.sum(axis=1),1)
     # TEST 6: Check pipeline structure
 def test_model_pipeline(model):
-assert hasattr(model,"named_steps")
-assert "scaler" in model.named_steps
-assert "model" in model.named_steps
+  assert hasattr(model,"named_steps")
+  assert "scaler" in model.named_steps
+  assert "model" in model.named_steps
 # TEST 7: Check reusable prediction function
 def test_make_prediction(model,sample_data):
   output = make_pediction(model,samle_data)
@@ -56,7 +56,7 @@ def test_make_prediction(model,sample_data):
   def test_make_prediction(model,sample_data):
     output = make_prediction(model,sample_data)
     probabilities = output["probabilities"]
-  assert "malingtant" in probabilities
-  assert "benign" in probabilities
-  assert 0 <= probabilities["malignant"] <= 1
-  assert 0 <= probabilities["benign"] <= 1
+    assert "malingtant" in probabilities
+    assert "benign" in probabilities
+    assert 0 <= probabilities["malignant"] <= 1
+    assert 0 <= probabilities["benign"] <= 1
