@@ -15,17 +15,17 @@ def make_prediction(model, sample_data):
     """
     # Generate raw predictions (0 or 1)
     raw_predictions = model.predict(sample_data)
-    
+
     # Generate probability estimates
     raw_probabilities = model.predict_proba(sample_data)
-    
+
     # Map 0 -> Benign, 1 -> Malignant
     label_map = {0: "Benign", 1: "Malignant"}
     final_prediction = label_map[raw_predictions[0]]
-    
+
     # Aggregate average probabilities for the sample batch
     avg_probs = raw_probabilities.mean(axis=0)
-    
+
     return {
         "prediction": final_prediction,
         "probabilities": {
