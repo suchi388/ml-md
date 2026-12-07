@@ -11,10 +11,10 @@ from sklearn.tree import Decision TreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklaern.metrics import (
-f1_score,
-accuracy_score,
-    classification_report,
-confusion_matrix
+  f1_score,
+  accuracy_score,
+  classification_report,
+  confusion_matrix
 )
 # STEP 2: Load dataset
 data = load_brest_cancer()
@@ -48,59 +48,61 @@ models = {
         random_state=42
     ),
     Random Forest": RandomForestClassifier(
-random_state=42
+     random_state=42
 ),
 "SVM":SVC()
 }
-# STEP 5: Define hyperparameter grids
-param_grids = {
-    "Logistic Regression":{
-        "model__C"[0.1,1,10],
-        "model__solver":[libinear"]
+ # STEP 5: Define hyperparameter grids
+ param_grids = {
+   "Logistic Regression":{
+    "model__C"[0.1,1,10],
+    "model__solver":[libinear"]
 },
 "KNN":{
     "model__n_neighbors":[3,5,7,9],
     "model__weights":["uniform","distance"]
 },
 "Decision Tree":{
-    "model__max_depth":[None,3,5,7,9],
-    "model__min_samples_split":[2,5,10]
+   "model__max_depth":[None,3,5,7,9],
+   "model__min_samples_split":[2,5,10]
 },
 "Random Forestt":{
-    "model__n_estimators":[100,200],
+   "model__n_estimators":[100,200],
     "model__max_depth":[None,5,10],
     "model__min_samples_split":[2,5]
 },
 "SVM":{
     "MODEL__c":[0.1,1,10],
     "model__kernel":[linear","rbf"],
-        "model__gamma":["scale","auto"]
-                     }
+    "model__gamma":["scale","auto"]
+  }                                   
 }
 # STEP 6: Run GridSearchCV for every algorithm
 results = []
 best_models = {}
 for model_name,model in models.items():
-    print("\n"+"="*60)
-    print("Running:",model_name)
-    print("="*60)
-    pipeline = Pipeline([
-        ("scaler",StandardScaler()),
-        ("model",model)
+   print("\n"+"="*60)
+   print("Running:",model_name)
+   print("="*60)
+   pipeline = Pipeline([
+     ("scaler",StandardScaler()),
+     ("model",model)
     ])
     grid_search = GridSearchCV(
         estimator=pipeline,
         param_grid=param_grids[model_name],
-        scoring="f1"
-    ,
+        scoring="f1",
         cv=5,
         n_jobs=-1
     )
     grid_search.fit(X_train,y_train)
-    best_models[model_name] = grid_search.best_estimator_+
+    best_models[model_name] = grid_search.best_estimator_
     results.append({
         "Model":model_name,
-        "Best F1 Score:",
+        "Best F1 Score":grid_search.best_score_,
+        "Best Parameters":grid_search.best_params_
+    })
+print("Best F1 Score:",
         round(grid_search.best_score_, 4))
     print("Best Parameters:",
           grid_search.best_params_)
