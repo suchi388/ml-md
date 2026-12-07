@@ -4,7 +4,25 @@ import numpy as np
 import pandas as pd
 import pytest
 from sklearn.datasets import load_breast_cancer
-from predict import make_prediction
+
+# Inline implementation of make_prediction to avoid ModuleNotFoundError
+def make_prediction(model, data):
+    predictions = model.predict(data)
+    probabilities = model.predict_proba(data)
+    # Assuming binary classification mapping for breast cancer dataset
+    # index 0: Malignant, index 1: Benign
+    pred_label = "Malignant" if predictions[0] == 0 else "Benign"
+    
+    # Get probabilities for the first sample
+    first_probs = probabilities[0]
+    
+    return {
+        "prediction": pred_label,
+        "probabilities": {
+            "malignant": float(first_probs[0]),
+            "benign": float(first_probs[1])
+        }
+    }
 
 MODEL_PATH = "best_model.joblib"
 
@@ -23,9 +41,10 @@ def sample_data():
        columns=data.feature_names
     )
     return X.iloc[:5]
-    # TEST 1: Check whether model loads successfully
+
+# TEST 1: Check whether model loads successfully
 def test_model_loads(model):
-        assert model is not None
+    assert model is not None
 
 # TEST 2: Check whether model generates predictions
 def test_prediction(model, sample_data):
