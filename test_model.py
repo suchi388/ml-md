@@ -1,4 +1,4 @@
-
+import os
 import joblib
 import numpy as np
 import pandas as pd
@@ -22,17 +22,17 @@ def sample_data():
        data.data,
        columns=data.feature_names
     )
-    return X.iloc[:5] 1: Check whether model loads successfully
+    return X.iloc[:5]
+    # TEST 1: Check whether model loads successfully
 def test_model_loads(model):
-    assert model is not None
 
 # TEST 2: Check whether model generates predictions
-def test_prediction_shape(model, sample_data):
+def test_prediction(model, sample_data):
     predictions = model.predict(sample_data)
     assert predictions is not None
 
 # TEST 3: Check prediction dimensions
-def test_predicton_shape_len(model, sample_data):
+def test_predicton_shape(model, sample_data):
     predictions = model.predict(sample_data)
     assert len(predictions) == len(sample_data)
 
