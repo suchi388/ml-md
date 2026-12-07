@@ -25,6 +25,7 @@ def sample_data():
     return X.iloc[:5]
     # TEST 1: Check whether model loads successfully
       def test_model_loads(model):
+        assert model is not None
 
 # TEST 2: Check whether model generates predictions
   def test_prediction(model, sample_data):
